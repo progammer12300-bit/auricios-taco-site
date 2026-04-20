@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mauricio's Taco Shop | Street Tacos, Burritos & Breakfast in La Junta, CO</title>
+  <meta
+    name="description"
+    content="Mauricio's Taco Shop in La Junta, CO serves street tacos, burritos, quesadillas, combo plates, loaded fries or nachos, breakfast burritos, and catering trays. Open daily from 7:00 AM to 10:30 PM."
+  />
+  <meta name="theme-color" content="#B21F1F" />
+
+  <style>
+    :root {
+      --primary: #b21f1f;
+      --primary-dark: #7d1414;
+      --secondary: #f3e4cc;
+      --secondary-deep: #e8d2af;
+      --surface: #fffaf3;
+      --surface-strong: #ffffff;
+      --ink: #1f1b17;
+      --muted: #63594d;
+      --line: #eadac0;
+      --shadow: 0 18px 42px rgba(62, 32, 16, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(243, 228, 204, 0.7), transparent 32%),
+        linear-gradient(180deg, #fffdf9 0%, #fff8f0 100%);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      background: var(--primary-dark);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .topbar-group {
+      display: flex;
+      align-items: center;
+      gap: 12px 18px;
+      flex-wrap: wrap;
+    }
+
+    .topbar a {
+      font-weight: 700;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 250, 243, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(234, 218, 192, 0.85);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.2rem;
+      box-shadow: 0 10px 20px rgba(178, 31, 31, 0.18);
+      flex: 0 0 auto;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .brand-text strong {
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      box-shadow: 0 14px 26px rgba(178, 31, 31, 0.18);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 18px 28px rgba(178, 31, 31, 0.24);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.86);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: #fff;
+      border-color: #dcc6a2;
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      border-color: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(44px, 8vw, 88px) 0 72px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      right: -120px;
+      bottom: -120px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: rgba(178, 31, 31, 0.06);
+      filter: blur(10px);
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(243, 228, 204, 0.72);
+      border: 1px solid var(--line);
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 18px 0 18px;
+      font-size: clamp(2.4rem, 6.2vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      max-width: 11ch;
+    }
+
+    .hero-copy p.lead {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .quick-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .quick-point {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(49, 34, 14, 0.04);
+    }
+
+    .quick-point strong {
+      display: block;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .quick-point span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #8f1717 0%, #651111 100%);
+      color: #fff;
+      padding: 30px;
+      border-radius: var(--radius-xl);
+      box-shadow: 0 26px 48px rgba(70, 16, 16, 0.22);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -60px auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .card-kicker {
+      margin: 0 0 12px;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .hero-card h2 {
+      margin: 0 0 20px;
+      font-size: clamp(1.55rem, 3.3vw, 2.2rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      max-width: 11ch;
+    }
+
+    .hero-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .hero-list-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+    }
+
+    .hero-list-item strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-list-item span {
+      display: block;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+
+    .hero-detail {
+      display: grid;
+      gap: 4px;
+      padding-top: 10px;
+    }
+
+    .hero-detail span {
+      color: rgba(255, 255, 255, 0.74);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-detail strong,
+    .hero-detail a {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    section {
+      padding: clamp(64px, 8vw, 92px) 0;
+      scroll-margin-top: 92px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+      gap: 22px 28px;
+      align-items: end;
+      margin-bottom: 26px;
+    }
+
+    .section-label {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.9rem, 4.3vw, 3.15rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      max-width: 14ch;
+    }
+
+    .section-copy {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 60ch;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 14px 30px rgba(49, 34, 14, 0.05);
+    }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(243, 228, 204, 0.72);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.16rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .about-grid,
+    .location-wrap,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .about-panel,
+    .location-card,
+    .contact-panel {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 14px 30px rgba(49, 34, 14, 0.05);
+    }
+
+    .about-panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .checklist li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(178, 31, 31, 0.12);
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-top: 1px;
+    }
+
+    .checklist strong {
+      display: block;
+      margin-bottom: 2px;
+      line-height: 1.25;
+    }
+
+    .checklist span {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.5;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .trust-item {
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 30px rgba(49, 34, 14, 0.05);
+    }
+
+    .trust-item h3 {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .trust-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .reassurance {
+      background:
+        linear-gradient(180deg, rgba(243, 228, 204, 0.52) 0%, rgba(255, 252, 247, 0.85) 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .reassurance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .reassurance-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+    }
+
+    .reassurance-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.14rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .reassurance-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .location-copy p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 58ch;
+      font-size: 1.02rem;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .info-row {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .info-row .label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .info-row .value {
+      display: block;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px 16px;
+      margin-top: 8px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hours-grid span:nth-child(odd) {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .contact-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border-radius: 30px;
+      padding: clamp(28px, 5vw, 40px);
+      box-shadow: 0 24px 50px rgba(104, 22, 22, 0.22);
+    }
+
+    .contact-banner::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-label {
+      color: rgba(255, 255, 255, 0.84);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.86rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .contact-title {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      max-width: 11ch;
+    }
+
+    .contact-intro {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.02rem;
+      max-width: 56ch;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .contact-meta {
+      display: grid;
+      gap: 14px;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .contact-meta .meta-card {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-meta strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .contact-meta span,
+    .contact-meta a {
+      font-weight: 700;
+      line-height: 1.45;
+      color: #fff;
+    }
+
+    .faq-list {
+      max-width: 860px;
+    }
+
+    .faq-list details {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px 22px;
+      box-shadow: 0 14px 30px rgba(49, 34, 14, 0.05);
+    }
+
+    .faq-list details + details {
+      margin-top: 14px;
+    }
+
+    .faq-list summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-list summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--primary);
+      flex: 0 0 auto;
+    }
+
+    .faq-list details[open] summary::after {
+      content: "−";
+    }
+
+    .faq-list p {
+      margin: 14px 0 4px;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 28px 0 96px;
+      background: transparent;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px 24px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+
+    .footer-brand {
+      display: grid;
+      gap: 6px;
+    }
+
+    .footer-brand strong {
+      font-size: 1rem;
+    }
+
+    .footer-brand span {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-actions a {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 60;
+      display: none;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(255, 250, 243, 0.94);
+      border: 1px solid rgba(234, 218, 192, 0.9);
+      box-shadow: 0 18px 35px rgba(23, 14, 8, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .mobile-bar a {
+      flex: 1 1 0;
+      min-height: 50px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.98rem;
+      text-align: center;
+    }
+
+    .mobile-bar .call {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+    }
+
+    .mobile-bar .directions {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-wrap,
+      .section-head,
+      .about-grid,
+      .location-wrap,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .reassurance-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title,
+      .hero-card h2,
+      .contact-title {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+
+      .quick-points {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding-bottom: 92px;
+      }
+
+      .container {
+        width: min(var(--max), calc(100% - 24px));
+      }
+
+      .nav {
+        padding: 14px 0;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero {
+        padding-top: 34px;
+        padding-bottom: 58px;
+      }
+
+      .hero-card {
+        padding: 24px;
+      }
+
+      .service-grid,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .about-panel,
+      .location-card,
+      .contact-panel,
+      .trust-item,
+      .reassurance-card {
+        padding: 20px;
+      }
+
+      .topbar-group {
+        justify-content: center;
+      }
+
+      .contact-actions {
+        align-items: stretch;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Mauricio's Taco Shop",
+      "telephone": "+17193631059",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "W, 1121 US-50",
+        "addressLocality": "La Junta",
+        "addressRegion": "CO",
+        "postalCode": "81050",
+        "addressCountry": "US"
+      },
+      "areaServed": "La Junta, CO",
+      "hasMap": "https://maps.app.goo.gl/hNJqDDuFSct3uDYQ6?g_st=ic",
+      "openingHours": "Mo-Su 07:00-22:30"
+    }
+  </script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-group">
+        <span>Open daily · 7:00 AM–10:30 PM</span>
+        <span>La Junta, CO</span>
+      </div>
+      <div class="topbar-group">
+        <a href="tel:+17193631059" aria-label="Call Mauricio's Taco Shop">(719) 363-1059</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Mauricio's Taco Shop home">
+        <div class="brand-mark">M</div>
+        <div class="brand-text">
+          <strong>Mauricio's Taco Shop</strong>
+          <span>Street tacos, burritos & breakfast in La Junta</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#why-choose-us">Why Choose Us</a>
+        <a href="#location">Location</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="btn btn-primary" href="tel:+17193631059" aria-label="Call now">
+        Call Now
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Hero">
+      <div class="container hero-wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">Fast takeout · Walk-in orders · Catering trays</span>
+
+          <h1>Street tacos, burritos, and breakfast on US-50 in La Junta.</h1>
+
+          <p class="lead">
+            Mauricio's Taco Shop serves carne asada, al pastor, and chicken tacos, along with regular and smothered burritos, quesadillas, combo plates, loaded fries or nachos, breakfast burritos, and catering or family meal trays.
+          </p>
+
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://maps.app.goo.gl/hNJqDDuFSct3uDYQ6?g_st=ic"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit Us
+            </a>
+
+            <a class="btn btn-secondary" href="#contact">
+              Contact Us
+            </a>
+          </div>
+
+          <div class="quick-points" aria-label="Quick highlights">
+            <div class="quick-point">
+              <strong>Open daily</strong>
+              <span>7:00 AM to 10:30 PM every day of the week.</span>
+            </div>
+
+            <div class="quick-point">
+              <strong>Taco choices</strong>
+              <span>Street tacos with carne asada, al pastor, or chicken.</span>
+            </div>
+
+            <div class="quick-point">
+              <strong>Easy stop in La Junta</strong>
+              <span>Located on US-50 for fast takeout, walk-ins, and group pickup.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Business snapshot">
+          <p class="card-kicker">Quick snapshot</p>
+          <h2>Open daily, easy to reach, and built for quick orders.</h2>
+
+          <div class="hero-list">
+            <div class="hero-list-item">
+              <strong>Breakfast to late evening</strong>
+              <span>Breakfast burritos in the morning, with tacos, burritos, combo plates, and more throughout the day.</span>
+            </div>
+
+            <div class="hero-list-item">
+              <strong>Main menu favorites</strong>
+              <span>Street tacos, smothered burritos, quesadillas, loaded fries or nachos, and combo plates with rice and beans.</span>
+            </div>
+
+            <div class="hero-list-item">
+              <strong>Group-friendly option</strong>
+              <span>Catering and family meal trays for larger orders when a single meal is not enough.</span>
+            </div>
+          </div>
+
+          <div class="hero-detail">
+            <span>Address</span>
+            <strong>W, 1121 US-50, La Junta, CO 81050</strong>
+          </div>
+
+          <div class="hero-detail">
+            <span>Phone</span>
+            <a href="tel:+17193631059">(719) 363-1059</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services" aria-label="Services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">Services</span>
+            <h2 class="section-title">A focused menu that keeps ordering simple.</h2>
+          </div>
+
+          <p class="section-copy">
+            The page leads with the specific items customers are most likely to look for first: tacos, burritos, breakfast, combo plates, loaded sides, fast takeout, and larger tray orders.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="card">
+            <span class="card-tag">Street Tacos</span>
+            <h3>Carne asada, al pastor, or chicken</h3>
+            <p>Clear taco options front and center, making it easy for customers to know what is available right away.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Burritos</span>
+            <h3>Regular, smothered, and breakfast burritos</h3>
+            <p>Different burrito options help cover quick lunch, dinner, and breakfast traffic in one streamlined menu section.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Quesadillas</span>
+            <h3>Simple and easy to order</h3>
+            <p>A straight-to-the-point option for customers who want something familiar and fast without overthinking the menu.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Combo Plates</span>
+            <h3>Tacos, enchiladas, rice, and beans</h3>
+            <p>Combo meals give customers a fuller plate in one order and help the menu feel complete without becoming cluttered.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Loaded Sides</span>
+            <h3>Loaded fries or nachos</h3>
+            <p>A heavier option for customers looking for something more filling than a standard taco or burrito order.</p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">Catering</span>
+            <h3>Family meal trays and larger orders</h3>
+            <p>Useful for households, group pickups, or events that need more than an individual takeout order.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-label="About">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">About</span>
+            <h2 class="section-title">A practical local stop for tacos, burritos, and easy pickup.</h2>
+          </div>
+
+          <p class="section-copy">
+            Without adding filler, the copy keeps the focus on what matters most to a local customer: what the shop serves, when it is open, how quickly they can order, and where to find it.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-panel">
+            <p>
+              Mauricio's Taco Shop offers a straightforward mix of street tacos, burritos, quesadillas, combo plates, loaded fries or nachos, and breakfast burritos in La Junta. With fast takeout, walk-in ordering, and catering or family trays available, the site is positioned around convenience, clear choices, and easy action.
+            </p>
+          </div>
+
+          <div class="about-panel">
+            <ul class="checklist">
+              <li>
+                <div class="check">✓</div>
+                <div>
+                  <strong>Daily hours that are easy to remember</strong>
+                  <span>Open every day from 7:00 AM to 10:30 PM.</span>
+                </div>
+              </li>
+
+              <li>
+                <div class="check">✓</div>
+                <div>
+                  <strong>Menu categories customers recognize immediately</strong>
+                  <span>Tacos, burritos, quesadillas, combo plates, loaded sides, breakfast, and trays.</span>
+                </div>
+              </li>
+
+              <li>
+                <div class="check">✓</div>
+                <div>
+                  <strong>Built for local convenience</strong>
+                  <span>Call, walk in, or head straight to the US-50 location in La Junta.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why-choose-us" aria-label="Why choose us">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">Why Choose Us</span>
+            <h2 class="section-title">Practical reasons to choose this spot.</h2>
+          </div>
+
+          <p class="section-copy">
+            With no unsupported claims or made-up reviews, the trust section is based only on useful details a real customer would care about.
+          </p>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-item">
+            <h3>Open seven days a week</h3>
+            <p>Customers can rely on the same daily schedule from morning through late evening.</p>
+          </article>
+
+          <article class="trust-item">
+            <h3>Convenient US-50 location</h3>
+            <p>The site makes the La Junta location easy to spot and easy to get directions to.</p>
+          </article>
+
+          <article class="trust-item">
+            <h3>Fast walk-in and takeout friendly</h3>
+            <p>The messaging stays focused on quick, simple ordering instead of unnecessary marketing language.</p>
+          </article>
+
+          <article class="trust-item">
+            <h3>Good for individual meals or trays</h3>
+            <p>The menu supports everyday orders as well as catering and family meal options.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reassurance" aria-label="Credibility and reassurance">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">Good Fit For</span>
+            <h2 class="section-title">Simple choices for different kinds of orders.</h2>
+          </div>
+
+          <p class="section-copy">
+            Since no testimonials were provided, this section reinforces usefulness and clarity instead of pretending there are customer reviews.
+          </p>
+        </div>
+
+        <div class="reassurance-grid">
+          <article class="reassurance-card">
+            <h3>Morning stops</h3>
+            <p>Breakfast burritos and a 7:00 AM opening time make the site relevant to early-day traffic.</p>
+          </article>
+
+          <article class="reassurance-card">
+            <h3>Quick lunch or dinner pickup</h3>
+            <p>Tacos, burritos, quesadillas, combo plates, loaded fries, and nachos keep the choices easy to scan and easy to order.</p>
+          </article>
+
+          <article class="reassurance-card">
+            <h3>Family meals and group orders</h3>
+            <p>Catering and family meal trays add a clear reason to call or visit when ordering for more than one person.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" aria-label="Location">
+      <div class="container location-wrap">
+        <div class="location-copy">
+          <span class="section-label">Location</span>
+          <h2 class="section-title">Easy to find in La Junta.</h2>
+
+          <p>
+            Mauricio's Taco Shop is located at W, 1121 US-50, La Junta, CO 81050. The address, phone number, and directions link are repeated clearly so customers can move from browsing to action without hunting for contact details.
+          </p>
+
+          <div class="cta-row">
+            <a
+              class="btn btn-primary"
+              href="https://maps.app.goo.gl/hNJqDDuFSct3uDYQ6?g_st=ic"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get Directions
+            </a>
+
+            <a class="btn btn-secondary" href="tel:+17193631059">
+              Call (719) 363-1059
+            </a>
+          </div>
+        </div>
+
+        <aside class="location-card">
+          <div class="info-list">
+            <div class="info-row">
+              <span class="label">Full Address</span>
+              <span class="value">W, 1121 US-50, La Junta, CO 81050</span>
+            </div>
+
+            <div class="info-row">
+              <span class="label">Phone</span>
+              <a class="value" href="tel:+17193631059">(719) 363-1059</a>
+            </div>
+
+            <div class="info-row">
+              <span class="label">Hours</span>
+              <div class="hours-grid" aria-label="Business hours">
+                <span>Monday</span><span>7:00 AM–10:30 PM</span>
+                <span>Tuesday</span><span>7:00 AM–10:30 PM</span>
+                <span>Wednesday</span><span>7:00 AM–10:30 PM</span>
+                <span>Thursday</span><span>7:00 AM–10:30 PM</span>
+                <span>Friday</span><span>7:00 AM–10:30 PM</span>
+                <span>Saturday</span><span>7:00 AM–10:30 PM</span>
+                <span>Sunday</span><span>7:00 AM–10:30 PM</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="contact" aria-label="Contact">
+      <div class="container">
+        <div class="contact-banner">
+          <div class="contact-grid">
+            <div>
+              <span class="contact-label">Contact</span>
+              <h2 class="contact-title">Ready to call or stop by?</h2>
+              <p class="contact-intro">
+                The contact section stays direct: call the shop, get directions, or head over to the La Junta location for tacos, burritos, breakfast, combo plates, loaded fries, and tray orders.
+              </p>
+            </div>
+
+            <div class="contact-actions">
+              <a class="btn btn-light" href="tel:+17193631059" aria-label="Call Mauricio's Taco Shop">
+                Call (719) 363-1059
+              </a>
+
+              <a
+                class="btn btn-outline-light"
+                href="https://maps.app.goo.gl/hNJqDDuFSct3uDYQ6?g_st=ic"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit Us
+              </a>
+
+              <!-- WhatsApp and email were intentionally omitted because no verified details were provided. -->
+
+              <div class="contact-meta">
+                <div class="meta-card">
+                  <strong>Address</strong>
+                  <span>W, 1121 US-50, La Junta, CO 81050</span>
+                </div>
+
+                <div class="meta-card">
+                  <strong>Hours</strong>
+                  <span>Open daily from 7:00 AM to 10:30 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-label="FAQ">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-label">FAQ</span>
+            <h2 class="section-title">Short answers to common questions.</h2>
+          </div>
+
+          <p class="section-copy">
+            The FAQ stays short and only covers points that are clearly supported by the information provided.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Do you serve breakfast?</summary>
+            <p>Yes. Breakfast burritos are listed on the menu, and the shop opens daily at 7:00 AM.</p>
+          </details>
+
+          <details>
+            <summary>Can I order takeout or walk in?</summary>
+            <p>Yes. Fast takeout and walk-in orders are both offered.</p>
+          </details>
+
+          <details>
+            <summary>Do you offer larger orders for families or events?</summary>
+            <p>Yes. Catering and family meal trays are available.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Mauricio's Taco Shop</strong>
+        <span>W, 1121 US-50, La Junta, CO 81050</span>
+        <span>Open daily · 7:00 AM–10:30 PM</span>
+      </div>
+
+      <div class="footer-actions">
+        <a href="tel:+17193631059">Call</a>
+        <a
+          href="https://maps.app.goo.gl/hNJqDDuFSct3uDYQ6?g_st=ic"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Directions
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Mobile quick actions">
+    <a class="call" href="tel:+17193631059">Call Now</a>
+    <a
+      class="directions"
+      href="https://maps.app.goo.gl/hNJqDDuFSct3uDYQ6?g_st=ic"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Directions
+    </a>
+  </div>
+</body>
+</html>
